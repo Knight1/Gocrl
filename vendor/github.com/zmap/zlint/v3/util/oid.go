@@ -99,7 +99,11 @@ var (
 	SHA384OID = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 2, 2}
 	SHA512OID = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 2, 3}
 	// other OIDs
-	OidRSAEncryption           = asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 1}
+	OidRSAEncryption = asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 1}
+	// RFC 9881, Section 2
+	OidMLDSA44                 = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 17}
+	OidMLDSA65                 = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 18}
+	OidMLDSA87                 = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 19}
 	OidRSASSAPSS               = asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 10}
 	OidMD2WithRSAEncryption    = asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 2}
 	OidMD5WithRSAEncryption    = asn1.ObjectIdentifier{1, 2, 840, 113549, 1, 1, 4}
@@ -127,6 +131,14 @@ var (
 	QEVCPwPolicyOID            = asn1.ObjectIdentifier{0, 4, 0, 194112, 1, 4}
 	QNCPwPolicyOID             = asn1.ObjectIdentifier{0, 4, 0, 194112, 1, 5}
 	QNCPwgenPolicyOID          = asn1.ObjectIdentifier{0, 4, 0, 194112, 1, 6}
+	NCPPolicyOID               = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 1}  // ETSI EN 319 411-1: NCP
+	NCPPlusPolicyOID           = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 2}  // ETSI EN 319 411-1: NCP+
+	LCPPolicyOID               = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 3}  // ETSI EN 319 411-1: LCP
+	EVCPPolicyOID              = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 4}  // ETSI EN 319 411-1: EVCP
+	EVCPPlusPolicyOID          = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 5}  // ETSI EN 319 411-1: EVCP+ (legacy)
+	DVCPPolicyOID              = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 6}  // ETSI EN 319 411-1: DVCP
+	OVCPPolicyOID              = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 7}  // ETSI EN 319 411-1: OVCP
+	IVCPPolicyOID              = asn1.ObjectIdentifier{0, 4, 0, 2042, 1, 8}  // ETSI EN 319 411-1: IVCP
 	IdEtsiPsd2Statem           = asn1.ObjectIdentifier{0, 4, 0, 19495, 2}    // ETSI TS 119 495 V1.1.2, Annex A: id-etsi-psd2-qcStatement
 	IdEtsiPsd2RolePspCb        = asn1.ObjectIdentifier{0, 4, 0, 19495, 1, 5} // ETSI TS 119 495, Annex A: id-psd2-role-psp-cb (Central Bank)
 	IdEtsiPsd2RolePspPa        = asn1.ObjectIdentifier{0, 4, 0, 19495, 1, 6} // ETSI TS 119 495, Annex A: id-psd2-role-psp-pa (Public authority)
@@ -225,4 +237,9 @@ func GetMappedPolicies(polMap *pkix.Extension) ([][2]asn1.ObjectIdentifier, erro
 	}
 
 	return out, nil
+}
+
+// IsMLDSAOID returns true when oid identifies one of the ML-DSA parameter sets (RFC 9881, Section 2).
+func IsMLDSAOID(oid asn1.ObjectIdentifier) bool {
+	return oid.Equal(OidMLDSA44) || oid.Equal(OidMLDSA65) || oid.Equal(OidMLDSA87)
 }
